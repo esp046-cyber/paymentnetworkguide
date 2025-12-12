@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Networks Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #06b6d4 100%);
+            min-height: 100vh;
+            padding: 1%;
+        }
+        
+        .container {
+            max-width: 100%;
+            background: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            color: #ffffff;
+            padding: 16px 1%;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #ffffff;
+        }
+        
+        .header p {
+            font-size: 12px;
+            color: #f0f9ff;
+        }
+        
+        .tabs {
+            display: flex;
+            background: #f1f5f9;
+            border-bottom: 2px solid #cbd5e1;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 14px 8px;
+            text-align: center;
+            background: none;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 80px;
+        }
+        
+        .tab:hover {
+            color: #1e40af;
+            background: #f8fafc;
+        }
+        
+        .tab.active {
+            background: #ffffff;
+            color: #1e40af;
+            border-bottom: 3px solid #3b82f6;
+            font-weight: 700;
+        }
+        
+        .content {
+            padding: 1%;
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .code-block {
+            background: #0f172a;
+            color: #f1f5f9;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            overflow-x: auto;
+            line-height: 1.7;
+            margin: 8px 0;
+            border: 1px solid #1e293b;
+        }
+        
+        .inline-code {
+            background: #fef2f2;
+            padding: 3px 7px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+            font-weight: 500;
+        }
+        
+        .tip-box {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 13px;
+            color: #1e3a8a;
+            border: 1px solid #bfdbfe;
+            border-left-width: 4px;
+            line-height: 1.6;
+        }
+        
+        .tip-box strong {
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+        
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 13px;
+            color: #713f12;
+            border: 1px solid #fde68a;
+            border-left-width: 4px;
+            line-height: 1.6;
+        }
+        
+        .warning-box strong {
+            color: #713f12;
+            font-weight: 600;
+        }
+        
+        .success-box {
+            background: #dcfce7;
+            border-left: 4px solid #22c55e;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 13px;
+            color: #14532d;
+            border: 1px solid #bbf7d0;
+            border-left-width: 4px;
+            line-height: 1.6;
+        }
+        
+        .success-box strong {
+            color: #14532d;
+            font-weight: 600;
+        }
+        
+        .section {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:active {
+            transform: scale(0.98);
+        }
+        
+        .card h3 {
+            font-size: 15px;
+            color: #1e40af;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h3::before {
+            content: "▶";
+            margin-right: 8px;
+            font-size: 10px;
+            color: #3b82f6;
+        }
+        
+        .card p, .card ul {
+            font-size: 13px;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+        
+        .card ul {
+            margin-left: 16px;
+            margin-top: 8px;
+        }
+        
+        .card li {
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+        
+        .card strong {
+            color: #0f172a;
+            font-weight: 600;
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #ffffff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-right: 8px;
+            box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 6px;
+            margin-top: 6px;
+            border: 1px solid #bfdbfe;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #2563eb);
+            transition: width 0.3s;
+        }
+        
+        .checklist {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            margin-bottom: 6px;
+            background: #ffffff;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .checklist-item:hover {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+        }
+        
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #3b82f6;
+            border-radius: 4px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #ffffff;
+            background: #ffffff;
+            transition: all 0.2s;
+        }
+        
+        .checklist-item.checked .checkbox {
+            background: #3b82f6;
+            border-color: #2563eb;
+        }
+        
+        .checklist-item.checked .checkbox::after {
+            content: "✓";
+        }
+        
+        .checklist-item span {
+            color: #1e293b;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        
+        .alert {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 13px;
+            color: #713f12;
+            line-height: 1.6;
+        }
+        
+        .alert strong {
+            color: #713f12;
+            font-weight: 600;
+        }
+        
+        .alert.info {
+            background: #dbeafe;
+            border-left-color: #3b82f6;
+            color: #1e3a8a;
+        }
+        
+        .alert.info strong {
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+        
+        .alert.success {
+            background: #dcfce7;
+            border-left-color: #22c55e;
+            color: #14532d;
+        }
+        
+        .alert.success strong {
+            color: #14532d;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💳 Payment Networks Guide</h1>
+            <p>Build secure payment infrastructure</p>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showSection('basics')">Basics</button>
+            <button class="tab" onclick="showSection('setup')">Setup</button>
+            <button class="tab" onclick="showSection('integration')">Integration</button>
+            <button class="tab" onclick="showSection('coding')">Coding</button>
+            <button class="tab" onclick="showSection('security')">Security</button>
+            <button class="tab" onclick="showSection('testing')">Testing</button>
+            <button class="tab" onclick="showSection('tips')">Tips</button>
+        </div>
+        
+        <div class="content">
+            <!-- Basics Section -->
+            <div id="basics" class="section active">
+                <div class="card">
+                    <h3>What is a Payment Network?</h3>
+                    <p>A payment network is the infrastructure that enables electronic money transfers between buyers, sellers, and financial institutions. It acts as the middleman that routes and processes payment information securely.</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Key Components</h3>
+                    <ul>
+                        <li><strong>Payment Gateway:</strong> The entry point that captures payment information</li>
+                        <li><strong>Payment Processor:</strong> Routes transactions to card networks</li>
+                        <li><strong>Card Networks:</strong> Visa, Mastercard, AmEx facilitate transfers</li>
+                        <li><strong>Acquiring Bank:</strong> Merchant's bank that receives funds</li>
+                        <li><strong>Issuing Bank:</strong> Customer's bank that releases funds</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Popular Payment Networks</h3>
+                    <div>
+                        <span class="badge">Visa</span>
+                        <span class="badge">Mastercard</span>
+                        <span class="badge">American Express</span>
+                        <span class="badge">Discover</span>
+                        <span class="badge">UnionPay</span>
+                        <span class="badge">JCB</span>
+                        <span class="badge">ACH</span>
+                        <span class="badge">SEPA</span>
+                    </div>
+                </div>
+                
+                <div class="alert info">
+                    <strong>💡 Did you know?</strong> A typical credit card transaction passes through 5+ different systems in just 2-3 seconds!
+                </div>
+                
+                <div class="card">
+                    <h3>Transaction Lifecycle</h3>
+                    <p><strong>Authorization (2-3 seconds):</strong></p>
+                    <ul>
+                        <li>Customer submits payment info</li>
+                        <li>Gateway encrypts and sends to processor</li>
+                        <li>Processor routes to card network</li>
+                        <li>Issuing bank approves/declines</li>
+                        <li>Response travels back through chain</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Clearing & Settlement (1-3 days):</strong></p>
+                    <ul>
+                        <li>Batch processing at end of day</li>
+                        <li>Networks calculate interchange fees</li>
+                        <li>Banks transfer actual funds</li>
+                        <li>Merchant receives payout</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Fee Structure Explained</h3>
+                    <p><strong>Typical breakdown per $100 transaction:</strong></p>
+                    <ul>
+                        <li><strong>Interchange Fee:</strong> $1.80 (goes to issuing bank)</li>
+                        <li><strong>Assessment Fee:</strong> $0.15 (goes to card network)</li>
+                        <li><strong>Processor Markup:</strong> $0.35 (your payment processor)</li>
+                        <li><strong>Gateway Fee:</strong> $0.10-0.20 (payment gateway)</li>
+                        <li><strong>Total Cost:</strong> ~2.4-2.9% + $0.30 per transaction</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Payment Methods Comparison</h3>
+                    <p><strong>Credit/Debit Cards:</strong> Instant, 2-3% fees, chargeback risk</p>
+                    <p><strong>ACH/Bank Transfer:</strong> 1-3 days, 0.5-1% fees, lower risk</p>
+                    <p><strong>Digital Wallets:</strong> Instant, similar fees, better UX</p>
+                    <p><strong>Wire Transfer:</strong> Same day, $15-50 flat fee, irreversible</p>
+                    <p><strong>Cryptocurrency:</strong> Minutes-hours, variable fees, volatile</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Understanding Payment Flow Architecture</h3>
+                    <p><strong>Client-Side (Frontend):</strong></p>
+                    <ul>
+                        <li>Collect payment information securely</li>
+                        <li>Tokenize sensitive data (never send raw card numbers)</li>
+                        <li>Handle user interactions and validation</li>
+                        <li>Display loading states and confirmations</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Server-Side (Backend):</strong></p>
+                    <ul>
+                        <li>Receive payment tokens from frontend</li>
+                        <li>Create charges with payment provider API</li>
+                        <li>Store transaction records in database</li>
+                        <li>Handle webhooks for async events</li>
+                        <li>Send confirmation emails</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Global Payment Network Standards</h3>
+                    <p><strong>EMV (Europay, Mastercard, Visa):</strong> Chip card technology standard for in-person transactions</p>
+                    <p><strong>ISO 8583:</strong> International standard for card transaction messaging</p>
+                    <p><strong>PAN (Primary Account Number):</strong> The 13-19 digit card number</p>
+                    <p><strong>BIN (Bank Identification Number):</strong> First 6 digits identify the issuing bank</p>
+                    <p><strong>Luhn Algorithm:</strong> Checksum formula to validate card numbers</p>
+                </div>
+            </div>
+            
+            <!-- Setup Section -->
+            <div id="setup" class="section">
+                <div class="card">
+                    <h3><span class="step-number">1</span>Choose Payment Provider</h3>
+                    <p>Select a payment service provider (PSP) that fits your needs:</p>
+                    <ul>
+                        <li><strong>Stripe:</strong> Developer-friendly, global coverage</li>
+                        <li><strong>PayPal:</strong> Trusted brand, easy integration</li>
+                        <li><strong>Square:</strong> Great for retail & in-person</li>
+                        <li><strong>Adyen:</strong> Enterprise-level, omnichannel</li>
+                        <li><strong>Braintree:</strong> PayPal-owned, flexible pricing</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="step-number">2</span>Account Registration</h3>
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Business information & verification</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Bank account details for payouts</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Tax identification (EIN/SSN)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Business website or app URL</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Identity verification documents</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="step-number">3</span>API Credentials</h3>
+                    <p>After approval, you'll receive:</p>
+                    <ul>
+                        <li><strong>Public Key:</strong> For client-side operations</li>
+                        <li><strong>Secret Key:</strong> For server-side operations (keep secure!)</li>
+                        <li><strong>Webhook Secret:</strong> To verify event notifications</li>
+                        <li><strong>Test Keys:</strong> For sandbox environment</li>
+                    </ul>
+                </div>
+                
+                <div class="alert">
+                    <strong>⚠️ Important:</strong> Never expose your secret API keys in client-side code or public repositories!
+                </div>
+                
+                <div class="card">
+                    <h3><span class="step-number">4</span>Development Environment</h3>
+                    <p>Set up your development workspace:</p>
+                    <ul>
+                        <li><strong>Local Server:</strong> Node.js, Python, PHP, or Ruby</li>
+                        <li><strong>Database:</strong> PostgreSQL, MySQL, or MongoDB</li>
+                        <li><strong>Version Control:</strong> Git with .gitignore for secrets</li>
+                        <li><strong>Environment Variables:</strong> Use .env files for API keys</li>
+                        <li><strong>Testing Tools:</strong> Postman or Insomnia for API calls</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3><span class="step-number">5</span>Understanding Merchant Accounts</h3>
+                    <p>Two main types of accounts:</p>
+                    <p><strong>Aggregated Account (PayPal, Stripe):</strong></p>
+                    <ul>
+                        <li>Quick setup, no underwriting</li>
+                        <li>Share merchant ID with others</li>
+                        <li>Higher fees but less hassle</li>
+                        <li>Best for startups & small businesses</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Dedicated Merchant Account:</strong></p>
+                    <ul>
+                        <li>Individual underwriting required</li>
+                        <li>Your own merchant ID</li>
+                        <li>Lower fees for high volume</li>
+                        <li>Best for established businesses</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Coding Section -->
+            <div id="coding" class="section">
+                <div class="card">
+                    <h3>Step 1: Install Dependencies</h3>
+                    <p><strong>For Node.js (Stripe example):</strong></p>
+                    <p class="code-block">npm install stripe express dotenv body-parser</p>
+                    <p style="margin-top:8px"><strong>For Python:</strong></p>
+                    <p class="code-block">pip install stripe flask python-dotenv</p>
+                    <div class="tip-box">
+                        <strong>💡 Tip:</strong> Use package.json to lock dependency versions for consistent deployments across environments.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 2: Environment Setup</h3>
+                    <p>Create a <strong>.env</strong> file in your project root:</p>
+                    <p class="code-block">STRIPE_SECRET_KEY=sk_test_xxxxx<br>STRIPE_PUBLIC_KEY=pk_test_xxxxx<br>STRIPE_WEBHOOK_SECRET=whsec_xxxxx<br>PORT=3000<br>DATABASE_URL=postgresql://localhost:5432/payments<br>NODE_ENV=development</p>
+                    <div class="warning-box">
+                        <strong>⚠️ Security:</strong> Add .env to your .gitignore file! Never commit API keys to version control.
+                    </div>
+                    <p style="margin-top:10px"><strong>Create .gitignore:</strong></p>
+                    <p class="code-block">.env<br>node_modules/<br>*.log<br>.DS_Store</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 3: Backend Server Setup</h3>
+                    <p><strong>Create server.js (Node.js):</strong></p>
+                    <p class="code-block">const express = require('express');<br>const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);<br>const bodyParser = require('body-parser');<br>require('dotenv').config();<br><br>const app = express();<br><br>// Middleware<br>app.use(bodyParser.json());<br>app.use(express.static('public'));<br>app.use((req, res, next) => {<br>&nbsp;&nbsp;res.header('Access-Control-Allow-Origin', '*');<br>&nbsp;&nbsp;res.header('Access-Control-Allow-Headers', 'Content-Type');<br>&nbsp;&nbsp;next();<br>});<br><br>const PORT = process.env.PORT || 3000;<br>app.listen(PORT, () => {<br>&nbsp;&nbsp;console.log(`Server running on port ${PORT}`);<br>});</p>
+                    <div class="tip-box">
+                        <strong>💡 Best Practice:</strong> Use environment variables for all configuration. This makes deployment easier and more secure.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 4: Create Payment Intent</h3>
+                    <p><strong>Add payment endpoint to server.js:</strong></p>
+                    <p class="code-block">app.post('/create-payment-intent', async (req, res) => {<br>&nbsp;&nbsp;const { amount, currency, description, metadata } = req.body;<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;// Validate input<br>&nbsp;&nbsp;if (!amount || amount < 0.5) {<br>&nbsp;&nbsp;&nbsp;&nbsp;return res.status(400).json({ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;error: 'Amount must be at least $0.50' <br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;try {<br>&nbsp;&nbsp;&nbsp;&nbsp;const paymentIntent = await stripe.paymentIntents.create({<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;amount: Math.round(amount * 100), // Convert to cents<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currency: currency || 'usd',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;description: description,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;metadata: metadata,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;automatic_payment_methods: { enabled: true }<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;res.json({ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clientSecret: paymentIntent.client_secret,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paymentIntentId: paymentIntent.id<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;} catch (error) {<br>&nbsp;&nbsp;&nbsp;&nbsp;console.error('Payment Intent Error:', error);<br>&nbsp;&nbsp;&nbsp;&nbsp;res.status(500).json({ error: error.message });<br>&nbsp;&nbsp;}<br>});</p>
+                    <div class="warning-box">
+                        <strong>⚠️ Important:</strong> Always validate amounts on the server-side. Never trust client-side data for payment amounts!
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 5: Frontend Payment Form HTML</h3>
+                    <p><strong>Create public/index.html:</strong></p>
+                    <p class="code-block">&lt;!DOCTYPE html&gt;<br>&lt;html lang="en"&gt;<br>&lt;head&gt;<br>&nbsp;&nbsp;&lt;meta charset="UTF-8"&gt;<br>&nbsp;&nbsp;&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;<br>&nbsp;&nbsp;&lt;title&gt;Payment Form&lt;/title&gt;<br>&nbsp;&nbsp;&lt;style&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }<br>&nbsp;&nbsp;&nbsp;&nbsp;#card-element { padding: 15px; border: 1px solid #ccc; border-radius: 4px; }<br>&nbsp;&nbsp;&nbsp;&nbsp;button { background: #5469d4; color: white; padding: 12px 24px; border: none; border-radius: 4px; cursor: pointer; width: 100%; margin-top: 20px; font-size: 16px; }<br>&nbsp;&nbsp;&nbsp;&nbsp;button:disabled { opacity: 0.6; cursor: not-allowed; }<br>&nbsp;&nbsp;&nbsp;&nbsp;.error { color: red; margin-top: 10px; }<br>&nbsp;&nbsp;&nbsp;&nbsp;.success { color: green; margin-top: 10px; }<br>&nbsp;&nbsp;&lt;/style&gt;<br>&lt;/head&gt;<br>&lt;body&gt;<br>&nbsp;&nbsp;&lt;h2&gt;Complete Your Payment&lt;/h2&gt;<br>&nbsp;&nbsp;&lt;form id="payment-form"&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div id="card-element"&gt;&lt;/div&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;button type="submit" id="submit-button"&gt;Pay $50.00&lt;/button&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div id="error-message" class="error"&gt;&lt;/div&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&lt;div id="success-message" class="success"&gt;&lt;/div&gt;<br>&nbsp;&nbsp;&lt;/form&gt;<br>&nbsp;&nbsp;&lt;script src="https://js.stripe.com/v3/"&gt;&lt;/script&gt;<br>&nbsp;&nbsp;&lt;script src="checkout.js"&gt;&lt;/script&gt;<br>&lt;/body&gt;<br>&lt;/html&gt;</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 6: Frontend JavaScript Logic</h3>
+                    <p><strong>Create public/checkout.js:</strong></p>
+                    <p class="code-block">const stripe = Stripe('YOUR_PUBLIC_KEY_HERE');<br>const elements = stripe.elements();<br><br>// Create card element with custom styling<br>const cardElement = elements.create('card', {<br>&nbsp;&nbsp;style: {<br>&nbsp;&nbsp;&nbsp;&nbsp;base: {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;fontSize: '16px',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color: '#32325d',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'::placeholder': { color: '#aab7c4' }<br>&nbsp;&nbsp;&nbsp;&nbsp;},<br>&nbsp;&nbsp;&nbsp;&nbsp;invalid: { color: '#fa755a' }<br>&nbsp;&nbsp;}<br>});<br><br>cardElement.mount('#card-element');<br><br>// Handle real-time validation<br>cardElement.on('change', (event) => {<br>&nbsp;&nbsp;const displayError = document.getElementById('error-message');<br>&nbsp;&nbsp;if (event.error) {<br>&nbsp;&nbsp;&nbsp;&nbsp;displayError.textContent = event.error.message;<br>&nbsp;&nbsp;} else {<br>&nbsp;&nbsp;&nbsp;&nbsp;displayError.textContent = '';<br>&nbsp;&nbsp;}<br>});</p>
+                    <div class="tip-box">
+                        <strong>💡 UX Tip:</strong> Real-time validation improves user experience by catching errors early, before form submission.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 7: Handle Payment Submission</h3>
+                    <p><strong>Add form submit handler to checkout.js:</strong></p>
+                    <p class="code-block">const form = document.getElementById('payment-form');<br>const submitButton = document.getElementById('submit-button');<br><br>form.addEventListener('submit', async (e) => {<br>&nbsp;&nbsp;e.preventDefault();<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;// Disable submit button to prevent double submission<br>&nbsp;&nbsp;submitButton.disabled = true;<br>&nbsp;&nbsp;submitButton.textContent = 'Processing...';<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;try {<br>&nbsp;&nbsp;&nbsp;&nbsp;// Step 1: Create payment intent on server<br>&nbsp;&nbsp;&nbsp;&nbsp;const response = await fetch('/create-payment-intent', {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;method: 'POST',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;headers: { 'Content-Type': 'application/json' },<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;body: JSON.stringify({ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;amount: 50,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;currency: 'usd',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;description: 'Product Purchase',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;metadata: { orderId: 'ORDER-123' }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;})<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;const { clientSecret } = await response.json();<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;// Step 2: Confirm payment with card details<br>&nbsp;&nbsp;&nbsp;&nbsp;const { error, paymentIntent } = await stripe.confirmCardPayment(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clientSecret, {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;payment_method: { card: cardElement }<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;);<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;if (error) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById('error-message').textContent = error.message;<br>&nbsp;&nbsp;&nbsp;&nbsp;} else if (paymentIntent.status === 'succeeded') {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById('success-message').textContent = <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'Payment successful! Transaction ID: ' + paymentIntent.id;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;form.reset();<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;} catch (err) {<br>&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById('error-message').textContent = <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'Network error. Please try again.';<br>&nbsp;&nbsp;} finally {<br>&nbsp;&nbsp;&nbsp;&nbsp;// Re-enable button<br>&nbsp;&nbsp;&nbsp;&nbsp;submitButton.disabled = false;<br>&nbsp;&nbsp;&nbsp;&nbsp;submitButton.textContent = 'Pay $50.00';<br>&nbsp;&nbsp;}<br>});</p>
+                    <div class="success-box">
+                        <strong>✅ Security Note:</strong> Card details never touch your server. Stripe handles all sensitive data through their secure iframe.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 8: Webhook Handler Implementation</h3>
+                    <p><strong>Add webhook endpoint to server.js:</strong></p>
+                    <p class="code-block">// IMPORTANT: Use raw body for webhooks<br>app.post('/webhook', <br>&nbsp;&nbsp;express.raw({type: 'application/json'}), <br>&nbsp;&nbsp;async (req, res) => {<br>&nbsp;&nbsp;&nbsp;&nbsp;const sig = req.headers['stripe-signature'];<br>&nbsp;&nbsp;&nbsp;&nbsp;let event;<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;try {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// Verify webhook signature<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;event = stripe.webhooks.constructEvent(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;req.body, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;sig, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;process.env.STRIPE_WEBHOOK_SECRET<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;);<br>&nbsp;&nbsp;&nbsp;&nbsp;} catch (err) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.error('Webhook signature verification failed:', err.message);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;return res.status(400).send(`Webhook Error: ${err.message}`);<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;// Handle different event types<br>&nbsp;&nbsp;&nbsp;&nbsp;switch (event.type) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case 'payment_intent.succeeded':<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const paymentIntent = event.data.object;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('Payment succeeded:', paymentIntent.id);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Fulfill order, update database<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;await fulfillOrder(paymentIntent);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case 'payment_intent.payment_failed':<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const failedPayment = event.data.object;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('Payment failed:', failedPayment.id);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// TODO: Notify customer, log failure<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;await handleFailedPayment(failedPayment);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;case 'charge.refunded':<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const refund = event.data.object;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log('Refund processed:', refund.id);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;await processRefund(refund);<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;break;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;default:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;console.log(`Unhandled event type: ${event.type}`);<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;res.json({received: true});<br>});</p>
+                    <div class="warning-box">
+                        <strong>⚠️ Critical:</strong> Always verify webhook signatures to ensure requests are actually from Stripe, not an attacker!
+                    </div>
+                </div>
+                    <ul>
+                        <li><strong>card_declined:</strong> Show "Card was declined" message</li>
+                        <li><strong>insufficient_funds:</strong> Prompt to try another card</li>
+                        <li><strong>expired_card:</strong> Request updated card details</li>
+                        <li><strong>processing_error:</strong> Retry or contact support</li>
+                        <li><strong>rate_limit:</strong> Implement exponential backoff</li>
+                    </ul>
+                    <p style="background:#2d2d2d; color:#f8f8f2; padding:10px; border-radius:4px; font-family:monospace; font-size:11px; overflow-x:auto; line-height:1.5; margin-top:8px">
+                        if (error.type === 'card_error') {<br>
+                        &nbsp;&nbsp;showError('Your card was declined. Please try another.');<br>
+                        } else if (error.type === 'rate_limit_error') {<br>
+                        &nbsp;&nbsp;showError('Too many requests. Please wait a moment.');<br>
+                        } else {<br>
+                        &nbsp;&nbsp;showError('Payment failed. Please try again.');<br>
+                        }
+                    </p>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 10: Database Integration with PostgreSQL</h3>
+                    <p><strong>Create transactions table:</strong></p>
+                    <p class="code-block">CREATE TABLE transactions (<br>&nbsp;&nbsp;id SERIAL PRIMARY KEY,<br>&nbsp;&nbsp;payment_intent_id VARCHAR(255) UNIQUE NOT NULL,<br>&nbsp;&nbsp;amount DECIMAL(10,2) NOT NULL,<br>&nbsp;&nbsp;currency VARCHAR(3) NOT NULL,<br>&nbsp;&nbsp;status VARCHAR(50) NOT NULL,<br>&nbsp;&nbsp;customer_email VARCHAR(255),<br>&nbsp;&nbsp;metadata JSONB,<br>&nbsp;&nbsp;created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,<br>&nbsp;&nbsp;updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP<br>);<br><br>CREATE INDEX idx_payment_intent ON transactions(payment_intent_id);<br>CREATE INDEX idx_customer_email ON transactions(customer_email);<br>CREATE INDEX idx_created_at ON transactions(created_at);</p>
+                    <p style="margin-top:12px"><strong>Save transaction function:</strong></p>
+                    <p class="code-block">const { Pool } = require('pg');<br>const pool = new Pool({ connectionString: process.env.DATABASE_URL });<br><br>async function saveTransaction(paymentIntent) {<br>&nbsp;&nbsp;const query = `<br>&nbsp;&nbsp;&nbsp;&nbsp;INSERT INTO transactions <br>&nbsp;&nbsp;&nbsp;&nbsp;(payment_intent_id, amount, currency, status, customer_email, metadata)<br>&nbsp;&nbsp;&nbsp;&nbsp;VALUES ($1, $2, $3, $4, $5, $6)<br>&nbsp;&nbsp;&nbsp;&nbsp;ON CONFLICT (payment_intent_id) <br>&nbsp;&nbsp;&nbsp;&nbsp;DO UPDATE SET <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;status = $4, <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;updated_at = CURRENT_TIMESTAMP<br>&nbsp;&nbsp;&nbsp;&nbsp;RETURNING *<br>&nbsp;&nbsp;`;<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;const values = [<br>&nbsp;&nbsp;&nbsp;&nbsp;paymentIntent.id,<br>&nbsp;&nbsp;&nbsp;&nbsp;paymentIntent.amount / 100,<br>&nbsp;&nbsp;&nbsp;&nbsp;paymentIntent.currency,<br>&nbsp;&nbsp;&nbsp;&nbsp;paymentIntent.status,<br>&nbsp;&nbsp;&nbsp;&nbsp;paymentIntent.receipt_email,<br>&nbsp;&nbsp;&nbsp;&nbsp;JSON.stringify(paymentIntent.metadata)<br>&nbsp;&nbsp;];<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;try {<br>&nbsp;&nbsp;&nbsp;&nbsp;const result = await pool.query(query, values);<br>&nbsp;&nbsp;&nbsp;&nbsp;return result.rows[0];<br>&nbsp;&nbsp;} catch (error) {<br>&nbsp;&nbsp;&nbsp;&nbsp;console.error('Database error:', error);<br>&nbsp;&nbsp;&nbsp;&nbsp;throw error;<br>&nbsp;&nbsp;}<br>}</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 11: Implement Refund System</h3>
+                    <p><strong>Create refund endpoint:</strong></p>
+                    <p class="code-block">app.post('/refund', async (req, res) => {<br>&nbsp;&nbsp;const { paymentIntentId, amount, reason } = req.body;<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;try {<br>&nbsp;&nbsp;&nbsp;&nbsp;// Create refund<br>&nbsp;&nbsp;&nbsp;&nbsp;const refund = await stripe.refunds.create({<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;payment_intent: paymentIntentId,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;amount: amount ? Math.round(amount * 100) : undefined,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;reason: reason || 'requested_by_customer',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;metadata: {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;refunded_by: req.user?.id,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;refund_date: new Date().toISOString()<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;// Update database<br>&nbsp;&nbsp;&nbsp;&nbsp;await pool.query(<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'UPDATE transactions SET status = $1 WHERE payment_intent_id = $2',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;['refunded', paymentIntentId]<br>&nbsp;&nbsp;&nbsp;&nbsp;);<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;// Send refund notification email<br>&nbsp;&nbsp;&nbsp;&nbsp;await sendRefundEmail(refund);<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;res.json({ success: true, refund });<br>&nbsp;&nbsp;} catch (error) {<br>&nbsp;&nbsp;&nbsp;&nbsp;console.error('Refund error:', error);<br>&nbsp;&nbsp;&nbsp;&nbsp;res.status(500).json({ error: error.message });<br>&nbsp;&nbsp;}<br>});</p>
+                    <div class="warning-box">
+                        <strong>⚠️ Note:</strong> Refunds take 5-10 business days to appear in customer's account. Always communicate this timeline!
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 12: Email Notifications</h3>
+                    <p><strong>Setup email service (using Nodemailer):</strong></p>
+                    <p class="code-block">const nodemailer = require('nodemailer');<br><br>const transporter = nodemailer.createTransport({<br>&nbsp;&nbsp;host: process.env.SMTP_HOST,<br>&nbsp;&nbsp;port: 587,<br>&nbsp;&nbsp;secure: false,<br>&nbsp;&nbsp;auth: {<br>&nbsp;&nbsp;&nbsp;&nbsp;user: process.env.SMTP_USER,<br>&nbsp;&nbsp;&nbsp;&nbsp;pass: process.env.SMTP_PASS<br>&nbsp;&nbsp;}<br>});<br><br>async function sendPaymentConfirmation(payment) {<br>&nbsp;&nbsp;const mailOptions = {<br>&nbsp;&nbsp;&nbsp;&nbsp;from: 'noreply@yourcompany.com',<br>&nbsp;&nbsp;&nbsp;&nbsp;to: payment.customer_email,<br>&nbsp;&nbsp;&nbsp;&nbsp;subject: 'Payment Confirmation - Order #' + payment.id,<br>&nbsp;&nbsp;&nbsp;&nbsp;html: `<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;h2&gt;Payment Successful!&lt;/h2&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;Thank you for your payment.&lt;/p&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;&lt;strong&gt;Amount:&lt;/strong&gt; ${payment.amount}&lt;/p&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;&lt;strong&gt;Transaction ID:&lt;/strong&gt; ${payment.id}&lt;/p&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;p&gt;&lt;strong&gt;Date:&lt;/strong&gt; ${new Date().toLocaleDateString()}&lt;/p&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;`<br>&nbsp;&nbsp;};<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;await transporter.sendMail(mailOptions);<br>}</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 13: Subscription System</h3>
+                    <p><strong>Create subscription product and price:</strong></p>
+                    <p class="code-block">// Create product (do this once)<br>const product = await stripe.products.create({<br>&nbsp;&nbsp;name: 'Premium Subscription',<br>&nbsp;&nbsp;description: 'Monthly premium access'<br>});<br><br>// Create price<br>const price = await stripe.prices.create({<br>&nbsp;&nbsp;product: product.id,<br>&nbsp;&nbsp;unit_amount: 2999, // $29.99<br>&nbsp;&nbsp;currency: 'usd',<br>&nbsp;&nbsp;recurring: {<br>&nbsp;&nbsp;&nbsp;&nbsp;interval: 'month',<br>&nbsp;&nbsp;&nbsp;&nbsp;interval_count: 1<br>&nbsp;&nbsp;}<br>});</p>
+                    <p style="margin-top:12px"><strong>Create subscription:</strong></p>
+                    <p class="code-block">app.post('/create-subscription', async (req, res) => {<br>&nbsp;&nbsp;const { customerId, priceId, trialDays } = req.body;<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;try {<br>&nbsp;&nbsp;&nbsp;&nbsp;const subscription = await stripe.subscriptions.create({<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;customer: customerId,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;items: [{ price: priceId }],<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;trial_period_days: trialDays || 0,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;payment_behavior: 'default_incomplete',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;expand: ['latest_invoice.payment_intent']<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;&nbsp;&nbsp;<br>&nbsp;&nbsp;&nbsp;&nbsp;res.json({<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;subscriptionId: subscription.id,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;clientSecret: subscription.latest_invoice.payment_intent.client_secret<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;} catch (error) {<br>&nbsp;&nbsp;&nbsp;&nbsp;res.status(500).json({ error: error.message });<br>&nbsp;&nbsp;}<br>});</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 14: Idempotency Implementation</h3>
+                    <p><strong>Prevent duplicate payments:</strong></p>
+                    <p class="code-block">app.post('/create-payment-intent', async (req, res) => {<br>&nbsp;&nbsp;const { amount, orderId } = req.body;<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;// Check if payment already exists<br>&nbsp;&nbsp;const existing = await pool.query(<br>&nbsp;&nbsp;&nbsp;&nbsp;'SELECT * FROM transactions WHERE metadata->>\'orderId\' = $1',<br>&nbsp;&nbsp;&nbsp;&nbsp;[orderId]<br>&nbsp;&nbsp;);<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;if (existing.rows.length > 0) {<br>&nbsp;&nbsp;&nbsp;&nbsp;return res.json({ <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;alreadyProcessed: true,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;transaction: existing.rows[0]<br>&nbsp;&nbsp;&nbsp;&nbsp;});<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;// Use idempotency key with Stripe<br>&nbsp;&nbsp;const paymentIntent = await stripe.paymentIntents.create({<br>&nbsp;&nbsp;&nbsp;&nbsp;amount: amount * 100,<br>&nbsp;&nbsp;&nbsp;&nbsp;currency: 'usd',<br>&nbsp;&nbsp;&nbsp;&nbsp;metadata: { orderId }<br>&nbsp;&nbsp;}, {<br>&nbsp;&nbsp;&nbsp;&nbsp;idempotencyKey: orderId // Prevents duplicate charges<br>&nbsp;&nbsp;});<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;res.json({ clientSecret: paymentIntent.client_secret });<br>});</p>
+                    <div class="success-box">
+                        <strong>✅ Best Practice:</strong> Always use idempotency keys to prevent accidental duplicate charges from retry logic or user double-clicks.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 15: Logging & Monitoring</h3>
+                    <p><strong>Implement comprehensive logging:</strong></p>
+                    <p class="code-block">const winston = require('winston');<br><br>const logger = winston.createLogger({<br>&nbsp;&nbsp;level: 'info',<br>&nbsp;&nbsp;format: winston.format.json(),<br>&nbsp;&nbsp;transports: [<br>&nbsp;&nbsp;&nbsp;&nbsp;new winston.transports.File({ filename: 'error.log', level: 'error' }),<br>&nbsp;&nbsp;&nbsp;&nbsp;new winston.transports.File({ filename: 'payment.log' })<br>&nbsp;&nbsp;]<br>});<br><br>// Log all payment events<br>function logPaymentEvent(event, data) {<br>&nbsp;&nbsp;logger.info({<br>&nbsp;&nbsp;&nbsp;&nbsp;event: event,<br>&nbsp;&nbsp;&nbsp;&nbsp;timestamp: new Date().toISOString(),<br>&nbsp;&nbsp;&nbsp;&nbsp;data: data,<br>&nbsp;&nbsp;&nbsp;&nbsp;ip: req.ip<br>&nbsp;&nbsp;});<br>}<br><br>// Usage<br>logPaymentEvent('payment_intent_created', { <br>&nbsp;&nbsp;amount: 50, <br>&nbsp;&nbsp;customer: 'cus_123' <br>});</p>
+                </div>
+                
+                <div class="alert success">
+                    <strong>✅ Next Steps:</strong> Test thoroughly in sandbox mode before deploying to production!
+                </div>
+                
+                <div class="card">
+                    <h3>Step 16: Payment Form UX Enhancements</h3>
+                    <p><strong>Add real-time card validation:</strong></p>
+                    <p class="code-block">// Detect card brand<br>cardElement.on('change', (event) => {<br>&nbsp;&nbsp;if (event.brand) {<br>&nbsp;&nbsp;&nbsp;&nbsp;const brandLogos = {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'visa': '💳 Visa',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'mastercard': '💳 Mastercard',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'amex': '💳 Amex',<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'discover': '💳 Discover'<br>&nbsp;&nbsp;&nbsp;&nbsp;};<br>&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById('card-brand').textContent = <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;brandLogos[event.brand] || '💳 Card';<br>&nbsp;&nbsp;}<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;// Show completion status<br>&nbsp;&nbsp;if (event.complete) {<br>&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById('card-status').innerHTML = <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'✅ Card details complete';<br>&nbsp;&nbsp;} else if (event.error) {<br>&nbsp;&nbsp;&nbsp;&nbsp;document.getElementById('card-status').innerHTML = <br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'❌ ' + event.error.message;<br>&nbsp;&nbsp;}<br>});</p>
+                    <div class="tip-box">
+                        <strong>💡 UX Tip:</strong> Show card brand icons and real-time validation to build user confidence during checkout.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 17: Saved Payment Methods</h3>
+                    <p><strong>Save card for future use:</strong></p>
+                    <p class="code-block">// Create setup intent for saving card<br>app.post('/create-setup-intent', async (req, res) => {<br>&nbsp;&nbsp;const { customerId } = req.body;<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;const setupIntent = await stripe.setupIntents.create({<br>&nbsp;&nbsp;&nbsp;&nbsp;customer: customerId,<br>&nbsp;&nbsp;&nbsp;&nbsp;payment_method_types: ['card']<br>&nbsp;&nbsp;});<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;res.json({ clientSecret: setupIntent.client_secret });<br>});<br><br>// List saved payment methods<br>app.get('/payment-methods/:customerId', async (req, res) => {<br>&nbsp;&nbsp;const paymentMethods = await stripe.paymentMethods.list({<br>&nbsp;&nbsp;&nbsp;&nbsp;customer: req.params.customerId,<br>&nbsp;&nbsp;&nbsp;&nbsp;type: 'card'<br>&nbsp;&nbsp;});<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;res.json({ paymentMethods: paymentMethods.data });<br>});</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 18: Dispute Handling</h3>
+                    <p><strong>Handle chargebacks via webhook:</strong></p>
+                    <p class="code-block">// In webhook handler<br>case 'charge.dispute.created':<br>&nbsp;&nbsp;const dispute = event.data.object;<br>&nbsp;&nbsp;console.log('Dispute created:', dispute.id);<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;// Gather evidence<br>&nbsp;&nbsp;const evidence = {<br>&nbsp;&nbsp;&nbsp;&nbsp;customer_name: order.customerName,<br>&nbsp;&nbsp;&nbsp;&nbsp;customer_email_address: order.email,<br>&nbsp;&nbsp;&nbsp;&nbsp;customer_purchase_ip: order.ipAddress,<br>&nbsp;&nbsp;&nbsp;&nbsp;receipt: order.receiptUrl,<br>&nbsp;&nbsp;&nbsp;&nbsp;shipping_tracking_number: order.trackingNumber<br>&nbsp;&nbsp;};<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;// Submit evidence<br>&nbsp;&nbsp;await stripe.disputes.update(dispute.id, { evidence });<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;// Notify admin<br>&nbsp;&nbsp;await sendDisputeAlert(dispute);<br>&nbsp;&nbsp;break;</p>
+                    <div class="warning-box">
+                        <strong>⚠️ Important:</strong> Respond to disputes within 7-21 days. Gather proof of delivery, customer communications, and transaction details.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 19: Rate Limiting</h3>
+                    <p><strong>Protect against abuse:</strong></p>
+                    <p class="code-block">const rateLimit = require('express-rate-limit');<br><br>// Payment endpoint rate limit<br>const paymentLimiter = rateLimit({<br>&nbsp;&nbsp;windowMs: 15 * 60 * 1000, // 15 minutes<br>&nbsp;&nbsp;max: 5, // Max 5 payment attempts<br>&nbsp;&nbsp;message: 'Too many payment attempts. Please try again later.',<br>&nbsp;&nbsp;keyGenerator: (req) => {<br>&nbsp;&nbsp;&nbsp;&nbsp;return req.ip + '-' + (req.body.email || 'anonymous');<br>&nbsp;&nbsp;}<br>});<br><br>app.post('/create-payment-intent', paymentLimiter, async (req, res) => {<br>&nbsp;&nbsp;// Payment logic here<br>});</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Step 20: Testing & Deployment Checklist</h3>
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Test all payment flows in sandbox</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Verify webhook endpoints are accessible</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Configure environment variables in production</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Set up SSL certificate (HTTPS required)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Enable monitoring and alerting</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Document payment flows for support team</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Test error scenarios (declined cards, timeouts)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Verify database backups are configured</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Review and accept payment processor terms</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Set up customer support email flows</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Integration Section -->
+            <div id="integration" class="section">
+                <div class="card">
+                    <h3>Integration Methods</h3>
+                    <p><strong>1. Hosted Payment Page:</strong> Redirect users to provider's secure page</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 30%"></div></div>
+                    <p style="margin-top:8px; font-size:11px">Difficulty: Easy | Security: High | Control: Low</p>
+                    
+                    <p style="margin-top:16px"><strong>2. Payment Elements/Widgets:</strong> Embed secure forms in your site</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 60%"></div></div>
+                    <p style="margin-top:8px; font-size:11px">Difficulty: Medium | Security: High | Control: Medium</p>
+                    
+                    <p style="margin-top:16px"><strong>3. Direct API Integration:</strong> Full custom implementation</p>
+                    <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+                    <p style="margin-top:8px; font-size:11px">Difficulty: Hard | Security: Complex | Control: High</p>
+                </div>
+                
+                <div class="card">
+                    <h3>Basic Payment Flow</h3>
+                    <ul>
+                        <li><strong>Step 1:</strong> Customer enters payment details</li>
+                        <li><strong>Step 2:</strong> Frontend sends data to payment provider</li>
+                        <li><strong>Step 3:</strong> Provider returns a secure token</li>
+                        <li><strong>Step 4:</strong> Backend receives token and creates charge</li>
+                        <li><strong>Step 5:</strong> Payment network processes transaction</li>
+                        <li><strong>Step 6:</strong> Confirmation sent to customer & merchant</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Key Features to Implement</h3>
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Payment processing</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Refunds & cancellations</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Recurring billing/subscriptions</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Multi-currency support</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Transaction history & reporting</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Webhook event handling</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert success">
+                    <strong>✅ Best Practice:</strong> Always process payments on the server-side to maintain security and prevent tampering.
+                </div>
+                
+                <div class="card">
+                    <h3>Advanced Features</h3>
+                    <p><strong>Subscriptions & Recurring Billing:</strong></p>
+                    <ul>
+                        <li>Create product and price objects</li>
+                        <li>Set up subscription schedules</li>
+                        <li>Handle trial periods and proration</li>
+                        <li>Manage subscription lifecycle events</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Save Cards for Future Use:</strong></p>
+                    <ul>
+                        <li>Use SetupIntents for zero-amount authorization</li>
+                        <li>Store payment methods securely with tokens</li>
+                        <li>Implement "save this card" checkbox</li>
+                        <li>Display saved cards with last 4 digits</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Handling Multiple Currencies</h3>
+                    <p>Best practices for international payments:</p>
+                    <ul>
+                        <li><strong>Dynamic Currency Conversion:</strong> Show prices in customer's currency</li>
+                        <li><strong>Exchange Rate APIs:</strong> Use real-time rates (OpenExchangeRates, Fixer)</li>
+                        <li><strong>Settlement Currency:</strong> Choose which currency you receive funds in</li>
+                        <li><strong>Display Format:</strong> Use proper currency symbols and decimal places</li>
+                        <li><strong>Tax Calculation:</strong> Consider VAT/GST for different regions</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Security Section -->
+            <div id="security" class="section">
+                <div class="card">
+                    <h3>PCI DSS Compliance</h3>
+                    <p>Payment Card Industry Data Security Standard (PCI DSS) is mandatory for handling card data. Key requirements:</p>
+                    <ul>
+                        <li>Build and maintain secure network</li>
+                        <li>Protect cardholder data</li>
+                        <li>Maintain vulnerability management</li>
+                        <li>Implement access control measures</li>
+                        <li>Monitor and test networks regularly</li>
+                        <li>Maintain information security policy</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Security Best Practices</h3>
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Use HTTPS/TLS for all connections</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Never store full card numbers</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Implement 3D Secure authentication</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Use tokenization for recurring payments</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Enable fraud detection & monitoring</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Implement rate limiting on API endpoints</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Regular security audits & updates</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Fraud Prevention</h3>
+                    <ul>
+                        <li><strong>AVS:</strong> Address Verification System checks billing address</li>
+                        <li><strong>CVV:</strong> Card verification value for card-not-present transactions</li>
+                        <li><strong>Velocity Checks:</strong> Monitor transaction frequency patterns</li>
+                        <li><strong>Device Fingerprinting:</strong> Track devices used for payments</li>
+                        <li><strong>Risk Scoring:</strong> Automated fraud detection algorithms</li>
+                    </ul>
+                </div>
+                
+                <div class="alert">
+                    <strong>⚠️ Critical:</strong> A single security breach can cost your business thousands in fines, legal fees, and lost customer trust.
+                </div>
+                
+                <div class="card">
+                    <h3>Encryption Standards</h3>
+                    <ul>
+                        <li><strong>TLS 1.2+:</strong> Minimum encryption for all connections</li>
+                        <li><strong>AES-256:</strong> Industry standard for data at rest</li>
+                        <li><strong>RSA 2048-bit:</strong> For key exchange and digital signatures</li>
+                        <li><strong>SHA-256:</strong> Hashing for data integrity</li>
+                        <li><strong>PGP/GPG:</strong> For encrypting sensitive communications</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Compliance Requirements</h3>
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>PCI DSS Level 1-4 (based on volume)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>GDPR (EU customer data)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>SOC 2 Type II (service providers)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>PSD2/SCA (European payments)</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>KYC/AML (identity verification)</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>Security Monitoring</h3>
+                    <p><strong>Real-time alerts for:</strong></p>
+                    <ul>
+                        <li>Multiple failed payment attempts</li>
+                        <li>Unusual transaction patterns or amounts</li>
+                        <li>Login from new devices or locations</li>
+                        <li>API rate limit violations</li>
+                        <li>Webhook signature mismatches</li>
+                        <li>Database query anomalies</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Testing Section -->
+            <div id="testing" class="section">
+                <div class="card">
+                    <h3>Test Environment Setup</h3>
+                    <p>All payment providers offer sandbox/test modes. Use test API keys to:</p>
+                    <ul>
+                        <li>Process transactions without real money</li>
+                        <li>Test different payment scenarios</li>
+                        <li>Verify webhook integrations</li>
+                        <li>Simulate failures and edge cases</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Test Card Numbers</h3>
+                    <p><strong>Visa (Success):</strong> 4242 4242 4242 4242</p>
+                    <p><strong>Visa (Decline):</strong> 4000 0000 0000 0002</p>
+                    <p><strong>Mastercard:</strong> 5555 5555 5555 4444</p>
+                    <p><strong>Amex:</strong> 3782 822463 10005</p>
+                    <p style="margin-top:10px; font-size:11px"><em>Use any future expiry date and any 3-digit CVV</em></p>
+                </div>
+                
+                <div class="card">
+                    <h3>Testing Checklist</h3>
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Successful payment flow</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Declined card handling</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Insufficient funds scenario</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Network timeout handling</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Refund processing</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Webhook event receipt</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Currency conversion</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>3D Secure authentication</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert success">
+                    <strong>✅ Pro Tip:</strong> Test your payment flow on multiple devices and browsers before going live!
+                </div>
+                
+                <div class="card">
+                    <h3>Going Live</h3>
+                    <ul>
+                        <li>Complete all compliance requirements</li>
+                        <li>Switch from test to live API keys</li>
+                        <li>Set up monitoring and alerts</li>
+                        <li>Prepare customer support documentation</li>
+                        <li>Start with limited transactions if possible</li>
+                        <li>Monitor closely for the first few days</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Performance Testing</h3>
+                    <p><strong>Load testing scenarios:</strong></p>
+                    <ul>
+                        <li><strong>Concurrent Requests:</strong> Test 100+ simultaneous payments</li>
+                        <li><strong>Peak Traffic:</strong> Simulate Black Friday/Cyber Monday</li>
+                        <li><strong>Database Load:</strong> Ensure queries remain fast under pressure</li>
+                        <li><strong>API Rate Limits:</strong> Test provider throttling behavior</li>
+                        <li><strong>Timeout Handling:</strong> Verify graceful degradation</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Edge Case Testing</h3>
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Duplicate payment prevention</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Partial refunds</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Payment after session timeout</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Back button during payment</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Page refresh during processing</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Browser back/forward navigation</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Expired payment intent</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tips Section -->
+            <div id="tips" class="section">
+                <div class="card">
+                    <h3>💰 Cost Optimization Tips</h3>
+                    <ul>
+                        <li><strong>Negotiate Rates:</strong> Once you hit $50k+/month volume, negotiate with processors for better rates</li>
+                        <li><strong>Interchange Optimization:</strong> Capture Level 2/3 data for B2B transactions to reduce fees by 0.5-1%</li>
+                        <li><strong>ACH for Large Transactions:</strong> Use bank transfers for amounts over $500 to save 2-3%</li>
+                        <li><strong>Surcharging:</strong> Where legal, pass processing fees to customers (disclose clearly)</li>
+                        <li><strong>Batch Processing:</strong> Process refunds in batches to reduce per-transaction fees</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🚀 Conversion Rate Optimization</h3>
+                    <ul>
+                        <li><strong>One-Click Checkout:</strong> Save payment methods for returning customers (can increase conversion by 20%)</li>
+                        <li><strong>Multiple Payment Options:</strong> Offer 3+ methods (cards, digital wallets, bank transfers)</li>
+                        <li><strong>Guest Checkout:</strong> Don't force account creation (reduces cart abandonment by 25%)</li>
+                        <li><strong>Progress Indicators:</strong> Show checkout steps clearly</li>
+                        <li><strong>Auto-fill Support:</strong> Use proper input attributes for browser autofill</li>
+                        <li><strong>Mobile Optimization:</strong> Large buttons, easy-to-tap fields</li>
+                        <li><strong>Trust Badges:</strong> Display security logos near payment form</li>
+                        <li><strong>Error Prevention:</strong> Validate fields in real-time, not on submit</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🛡️ Chargeback Prevention</h3>
+                    <ul>
+                        <li><strong>Clear Billing Descriptor:</strong> Use recognizable business name on statements</li>
+                        <li><strong>Confirmation Emails:</strong> Send immediate payment confirmations with details</li>
+                        <li><strong>Customer Communication:</strong> Respond to inquiries within 24 hours</li>
+                        <li><strong>Delivery Tracking:</strong> Require signature for high-value items</li>
+                        <li><strong>Fraud Screening:</strong> Use AVS, CVV, and velocity checks</li>
+                        <li><strong>Proof of Delivery:</strong> Maintain records for at least 180 days</li>
+                        <li><strong>Clear Return Policy:</strong> Make it easy to find and understand</li>
+                        <li><strong>Dispute Evidence:</strong> Keep transaction logs, customer communications, IP addresses</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>⚡ Performance Tips</h3>
+                    <ul>
+                        <li><strong>Lazy Load Payment Forms:</strong> Only load Stripe/PayPal SDK when needed</li>
+                        <li><strong>Cache Exchange Rates:</strong> Update every 15 minutes, not per transaction</li>
+                        <li><strong>Async Webhooks:</strong> Process webhook events in background jobs</li>
+                        <li><strong>Database Indexing:</strong> Index transaction_id, customer_id, created_at fields</li>
+                        <li><strong>CDN for Static Assets:</strong> Serve payment form assets from CDN</li>
+                        <li><strong>Connection Pooling:</strong> Reuse database and API connections</li>
+                        <li><strong>Timeout Configuration:</strong> Set appropriate timeouts (30s for payments)</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>📊 Analytics & Monitoring</h3>
+                    <p><strong>Key metrics to track:</strong></p>
+                    <ul>
+                        <li><strong>Authorization Rate:</strong> Target >95% (declined cards affect this)</li>
+                        <li><strong>Chargeback Rate:</strong> Keep under 1% (above triggers scrutiny)</li>
+                        <li><strong>Average Transaction Value:</strong> Monitor trends over time</li>
+                        <li><strong>Payment Method Mix:</strong> Which methods customers prefer</li>
+                        <li><strong>Processing Time:</strong> Average time from submit to confirmation</li>
+                        <li><strong>Error Rate:</strong> Technical failures vs business declines</li>
+                        <li><strong>Refund Rate:</strong> Should be under 5% for healthy business</li>
+                        <li><strong>Customer Lifetime Value:</strong> Track repeat purchase behavior</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🔧 Troubleshooting Common Issues</h3>
+                    <p><strong>Payment Fails Silently:</strong></p>
+                    <ul>
+                        <li>Check webhook endpoint is accessible (use ngrok for local testing)</li>
+                        <li>Verify webhook signature validation</li>
+                        <li>Review server logs for errors</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>High Decline Rate:</strong></p>
+                    <ul>
+                        <li>Ensure AVS and CVV data is collected</li>
+                        <li>Check if fraud rules are too strict</li>
+                        <li>Verify correct currency is being charged</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Duplicate Charges:</strong></p>
+                    <ul>
+                        <li>Implement idempotency keys (use order ID)</li>
+                        <li>Disable submit button after first click</li>
+                        <li>Show loading state during processing</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>📱 Mobile Payment Best Practices</h3>
+                    <ul>
+                        <li><strong>Digital Wallets:</strong> Integrate Apple Pay, Google Pay for mobile users</li>
+                        <li><strong>Biometric Auth:</strong> Enable Face ID/Touch ID for saved cards</li>
+                        <li><strong>Responsive Design:</strong> Test on smallest screens (iPhone SE)</li>
+                        <li><strong>Large Touch Targets:</strong> Minimum 44x44px for buttons</li>
+                        <li><strong>Keyboard Optimization:</strong> Use inputmode="numeric" for card numbers</li>
+                        <li><strong>Reduce Typing:</strong> Pre-fill known information</li>
+                        <li><strong>Camera Scanner:</strong> Consider card scanning (but optional)</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🌍 International Expansion Tips</h3>
+                    <ul>
+                        <li><strong>Local Payment Methods:</strong> iDEAL (Netherlands), Alipay (China), UPI (India)</li>
+                        <li><strong>Multi-Currency:</strong> Display prices in local currency</li>
+                        <li><strong>Translation:</strong> Localize payment forms and error messages</li>
+                        <li><strong>Tax Compliance:</strong> Implement VAT/GST calculation per region</li>
+                        <li><strong>Address Formats:</strong> Support international address formats</li>
+                        <li><strong>Time Zones:</strong> Display transaction times in customer's timezone</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>📧 Email Best Practices</h3>
+                    <p><strong>Transactional emails to send:</strong></p>
+                    <ul>
+                        <li><strong>Payment Confirmation:</strong> Immediately after successful payment</li>
+                        <li><strong>Receipt:</strong> Detailed breakdown with invoice number</li>
+                        <li><strong>Payment Failed:</strong> If card declined, with next steps</li>
+                        <li><strong>Refund Processed:</strong> When refund is initiated (mention 5-10 days)</li>
+                        <li><strong>Subscription Renewal:</strong> 3 days before auto-renewal</li>
+                        <li><strong>Payment Method Expiring:</strong> 30 days before card expires</li>
+                    </ul>
+                </div>
+                
+                <div class="alert info">
+                    <strong>💡 Pro Tip:</strong> Add "Reply to this email" option in payment confirmations. Quick customer service responses can prevent chargebacks!
+                </div>
+                
+                <div class="card">
+                    <h3>🔄 Continuous Improvement</h3>
+                    <ul>
+                        <li><strong>A/B Testing:</strong> Test different checkout flows</li>
+                        <li><strong>User Feedback:</strong> Survey customers about payment experience</li>
+                        <li><strong>Analytics Review:</strong> Weekly review of payment metrics</li>
+                        <li><strong>Stay Updated:</strong> Follow payment provider blogs for new features</li>
+                        <li><strong>Security Audits:</strong> Quarterly third-party security reviews</li>
+                        <li><strong>Competitor Analysis:</strong> Check how competitors handle payments</li>
+                    </ul>
+                </div>
+                
+                <div class="alert success">
+                    <strong>✅ Final Tip:</strong> The best payment system is invisible to users. Focus on making it fast, secure, and frictionless!
+                </div>
+                
+                <div class="card">
+                    <h3>🎯 Quick Wins for Conversion</h3>
+                    <ul>
+                        <li><strong>Show security badges:</strong> Norton, McAfee, or SSL badges increase trust by 15%</li>
+                        <li><strong>Display accepted cards upfront:</strong> Show Visa, Mastercard, Amex logos before checkout</li>
+                        <li><strong>Enable autofill:</strong> Use autocomplete="cc-number" for 30% faster checkout</li>
+                        <li><strong>Mobile wallet buttons:</strong> Apple Pay conversions are 2x higher than manual entry</li>
+                        <li><strong>Progress indicator:</strong> Show "Step 2 of 3" to reduce abandonment</li>
+                        <li><strong>Save card checkbox:</strong> "Save for faster checkout next time" increases repeat purchases</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🔍 Debugging Payment Issues</h3>
+                    <p><strong>Common issues and solutions:</strong></p>
+                    <ul>
+                        <li><strong>CORS errors:</strong> Add proper headers or use same-origin for API calls</li>
+                        <li><strong>Webhook not receiving events:</strong> Check firewall, use ngrok for local testing</li>
+                        <li><strong>3D Secure hanging:</strong> Ensure proper redirect URL configuration</li>
+                        <li><strong>Amount mismatch:</strong> Remember Stripe uses cents (multiply by 100)</li>
+                        <li><strong>Test cards not working:</strong> Verify you're using test API keys, not live keys</li>
+                        <li><strong>Duplicate charges:</strong> Implement idempotency keys on all payment endpoints</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>💼 B2B Payment Considerations</h3>
+                    <ul>
+                        <li><strong>Invoice Payments:</strong> Allow NET-30, NET-60 terms with tracking</li>
+                        <li><strong>Purchase Orders:</strong> Support PO numbers in metadata</li>
+                        <li><strong>Multi-approver:</strong> Implement approval workflows for large amounts</li>
+                        <li><strong>Level 2/3 Processing:</strong> Capture tax amounts and line items for lower fees</li>
+                        <li><strong>ACH Preferred:</strong> B2B customers often prefer bank transfers over cards</li>
+                        <li><strong>Volume Discounts:</strong> Consider tiered pricing for bulk purchases</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🌟 Advanced Features Worth Implementing</h3>
+                    <p><strong>Split Payments (Marketplace):</strong></p>
+                    <ul>
+                        <li>Stripe Connect for multi-party payments</li>
+                        <li>Automatic commission calculation</li>
+                        <li>Separate seller payouts</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Pay Later Options:</strong></p>
+                    <ul>
+                        <li>Afterpay, Klarna, Affirm integration</li>
+                        <li>Increases average order value by 30-50%</li>
+                        <li>Appeals to millennial/Gen Z customers</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Smart Retry Logic:</strong></p>
+                    <ul>
+                        <li>Auto-retry failed subscriptions with exponential backoff</li>
+                        <li>Update payment method emails before retry</li>
+                        <li>Dunning management to recover revenue</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>📈 Metrics That Matter</h3>
+                    <p><strong>Track these KPIs weekly:</strong></p>
+                    <ul>
+                        <li><strong>Authorization Rate:</strong> Should be >95%. If lower, check fraud rules</li>
+                        <li><strong>Cart Abandonment:</strong> Industry average is 70%, aim for <60%</li>
+                        <li><strong>Payment Success Rate:</strong> Target >98% (including retry attempts)</li>
+                        <li><strong>Chargeback Rate:</strong> Must stay <1% or risk higher fees/termination</li>
+                        <li><strong>Average Processing Time:</strong> Should be <3 seconds for good UX</li>
+                        <li><strong>Refund Rate:</strong> 2-5% is normal, >10% indicates product/service issues</li>
+                        <li><strong>Customer LTV:</strong> Repeat customers are 5x more valuable</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🛠️ Development Tools & Resources</h3>
+                    <p><strong>Essential tools:</strong></p>
+                    <ul>
+                        <li><strong>Stripe CLI:</strong> Test webhooks locally with <span class="inline-code">stripe listen</span></li>
+                        <li><strong>Ngrok:</strong> Expose local server for webhook testing</li>
+                        <li><strong>Postman Collections:</strong> Pre-built API test suites from providers</li>
+                        <li><strong>Browser DevTools:</strong> Network tab to debug API calls</li>
+                        <li><strong>Sentry/LogRocket:</strong> Error tracking with payment context</li>
+                        <li><strong>DataDog/New Relic:</strong> Performance monitoring for payment flows</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Documentation to bookmark:</strong></p>
+                    <ul>
+                        <li>Stripe API docs: stripe.com/docs/api</li>
+                        <li>PCI DSS requirements: pcisecuritystandards.org</li>
+                        <li>Card network rules: Visa/Mastercard developer portals</li>
+                        <li>Regional compliance: EU PSD2, Indian RBI guidelines</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🔐 Security Checklist</h3>
+                    <div class="checklist">
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>All connections use TLS 1.2+</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>API keys stored in environment variables</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Webhook signatures verified</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Input validation on all endpoints</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Rate limiting implemented</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>CSRF tokens on forms</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Database queries use parameterized statements</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Sensitive logs excluded from tracking</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Regular security audits scheduled</span>
+                        </div>
+                        <div class="checklist-item" onclick="toggleCheck(this)">
+                            <div class="checkbox"></div>
+                            <span>Incident response plan documented</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>🚨 Red Flags to Watch For</h3>
+                    <p><strong>Signs of potential fraud:</strong></p>
+                    <ul>
+                        <li>Multiple cards from same IP address in short time</li>
+                        <li>Shipping address differs significantly from billing</li>
+                        <li>Large order from new customer with overnight shipping</li>
+                        <li>Email address doesn't match cardholder name</li>
+                        <li>Multiple failed attempts followed by success</li>
+                        <li>Orders from high-risk countries (if unusual for your business)</li>
+                        <li>Velocity: Same customer, multiple transactions, different cards</li>
+                    </ul>
+                    <div class="tip-box">
+                        <strong>💡 Automation Tip:</strong> Set up automatic holds on orders >$500 from new customers for manual review.
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3>📞 Customer Support Best Practices</h3>
+                    <ul>
+                        <li><strong>Payment FAQ:</strong> Create comprehensive FAQ page for common issues</li>
+                        <li><strong>Live Chat:</strong> Offer chat during checkout (reduces abandonment by 20%)</li>
+                        <li><strong>Phone Number:</strong> Display support number on payment page</li>
+                        <li><strong>Transaction Lookup:</strong> Build admin tool to search by email/order ID</li>
+                        <li><strong>Self-Service Refunds:</strong> Let customers initiate refunds for <$50</li>
+                        <li><strong>Status Page:</strong> Public page showing payment system uptime</li>
+                        <li><strong>Escalation Path:</strong> Clear process for payment disputes</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>🎓 Learning Path for Payment Engineers</h3>
+                    <p><strong>Beginner (Weeks 1-2):</strong></p>
+                    <ul>
+                        <li>Complete Stripe's tutorial projects</li>
+                        <li>Build basic checkout flow</li>
+                        <li>Understand payment lifecycle</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Intermediate (Weeks 3-6):</strong></p>
+                    <ul>
+                        <li>Implement subscriptions and recurring billing</li>
+                        <li>Set up webhook handling</li>
+                        <li>Add refund and dispute management</li>
+                        <li>Study PCI DSS requirements</li>
+                    </ul>
+                    <p style="margin-top:12px"><strong>Advanced (Months 2-3):</strong></p>
+                    <ul>
+                        <li>Multi-currency and localization</li>
+                        <li>Fraud detection algorithms</li>
+                        <li>Payment optimization (A/B testing)</li>
+                        <li>Build admin dashboards and reporting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+        
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+        }
+    </script>
+</body>
+</html>
